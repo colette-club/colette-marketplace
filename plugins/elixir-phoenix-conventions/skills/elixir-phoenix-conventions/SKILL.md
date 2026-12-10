@@ -178,7 +178,7 @@ Detail, worked tests and the reasons: `testing.md`.
 
 ### M. Migrations
 
-63. **A migration in `priv/repo/migrations` is final once it is on main or pushed (EP-I6).** Change the schema with a new migration, so every database runs the same files in the same order: production, staging, CI and each teammate's. A column added too soon is dropped by a new migration (`remove :host_last_seen_at, :utc_datetime_usec`, with its type so it rolls back) and added back by the change that reads it.
+63. **A migration in `priv/repo/migrations` is final once it is on main or pushed (EP-I6).** Change the schema with a new migration, so every database runs the same files in the same order: production, staging, CI and each teammate's. A column added too soon is dropped by a new migration (`remove :host_last_seen_at, :utc_datetime_usec`, with its type so it rolls back) and added back by the change that reads it. A new migration, and an Ash resource snapshot, gets its name from the generator, `mix ecto.gen.migration <name>` or `mix ash.codegen <name>`, which stamps the real UTC second in the 14-digit `YYYYMMDDHHMMSS` that Ecto sorts by (EP-I8). Writing one by hand, take `date -u +%Y%m%d%H%M%S`, never a round time like `20261208100000`: it sorts among migrations that already ran elsewhere, and renaming it afterwards runs it twice.
 
 ### N. The app's idioms
 
