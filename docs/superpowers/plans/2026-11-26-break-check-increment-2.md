@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown skills; Python `unittest` content tests (`plugins/engineering-review/scripts/test_check_plugin.py`) and the validator `check_plugin.py`; `claude plugin eval` cases.
 
-**Spec:** `docs/superpowers/specs/2026-11-25-break-check-design.md`, Increment 2 only. Increment 1 shipped as djeusette/cadre#159 (`354ee07e`); its runner is the reference implementation.
+**Spec:** `docs/superpowers/specs/2026-11-25-break-check-design.md`, Increment 2 only. Increment 1 shipped as cadreapp/cadre#159 (`354ee07e`); its runner is the reference implementation.
 
 Reviewed by Fable before building (2026-11-26): ready with changes; its points are folded in below.
 
