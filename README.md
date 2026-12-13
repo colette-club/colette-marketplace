@@ -24,7 +24,7 @@ Or commit it to a repo's `.claude/settings.json` so the whole team gets it autom
   codebase, three-tier cubit architecture, immutable state, error pipeline, repos &
   GraphQL, models & enums, screens & widgets, localization, testing, DI).
 
-`cadre`, `engineering-review` and `security-audit` moved to their own marketplace, [djeusette/cadre_marketplace](https://github.com/djeusette/cadre_marketplace). `cadre` replaces the former `colette` plugin: `cadre:brainstorming` brainstorms a feature and `cadre:writing-plans` plans it.
+`cadre`, `engineering-review` and `security-audit` moved to their own marketplace, [cadreapp/cadre_marketplace](https://github.com/cadreapp/cadre_marketplace). `cadre` replaces the former `colette` plugin: `cadre:brainstorming` brainstorms a feature and `cadre:writing-plans` plans it.
 
 ## Add a new plugin
 
