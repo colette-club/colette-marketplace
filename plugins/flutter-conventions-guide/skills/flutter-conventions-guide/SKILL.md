@@ -152,7 +152,7 @@ Code you touch that is in another language is renamed and its comments rewritten
 ### I. Entry / DI
 84. Flavor entry files (`main_prod`/`main_stg`) only call `mainCommon(flavor: "...")`; all bootstrapping lives in `mainCommon`.
 85. Resolve flavor into `Constants.apiEnvironment` via `ApiEnvironment.fromParameter(flavor)` first; branch on `Constants.apiEnvironment?.staging == true`; never re-parse the flavor or hardcode URLs/keys.
-86. Fixed init order: apiEnvironment, HttpOverrides, `WidgetsFlutterBinding.ensureInitialized`, SystemChrome, then `await Firebase.initializeApp` before any Firebase service. Guard optional service init with `isNotEmpty`; wrap fail-tolerant SDK init in `try/catch(_)`.
+86. Fixed init order: apiEnvironment, `WidgetsFlutterBinding.ensureInitialized`, SystemChrome, then `await Firebase.initializeApp` before any Firebase service. Guard optional service init with `isNotEmpty`; wrap fail-tolerant SDK init in `try/catch(_)`.
 87. Instantiate every repo as `final XRepo xRepo = XRepo(graphqlService)` reusing the single shared `GraphqlService`.
 88. Register providers in strict tier order: core cubits (direct repos) → `MainCubit` (all repos + all core cubits) → screen cubits (`mainCubit:` ONLY). When adding a repo/core cubit, thread it through both its own provider AND the `MainCubit` constructor.
 89. Install `Bloc.observer` in `MyApp.initState` via `addPostFrameCallback`. Treat `firebase_options.dart` as generated: never hand-edit it.
