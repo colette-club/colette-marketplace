@@ -12,8 +12,11 @@ Rules for any agent working in this repo.
 | `engineering-review:break-check` | adding or changing a branch, and before a PR | `claude plugin install engineering-review@cadre` |
 | `security-audit:security-audit` | hooks, scripts that run commands, secrets or anything security-sensitive | `claude plugin install security-audit@cadre` |
 | `mattpocock-skills:tdd` | writing a test before the code | `claude plugin install mattpocock-skills@claude-plugins-official` |
+| `engineering-review:docs-pages` | editing a conventions skill's docs rule or `docs.md` | `claude plugin install engineering-review@cadre` |
 
 Load each skill whose When fits the work before starting it, and name them in every subagent brief.
+
+In the conventions skills' `SKILL.md` and `docs.md`, a branch is a phrase `test/agent_skills_test.rb` pins; `--uncovered` lists their other lines too, and those hold none.
 
 A plugin skill's plugin is enabled in `.claude/settings.json`, with its marketplace when that isn't `claude-plugins-official`.
 

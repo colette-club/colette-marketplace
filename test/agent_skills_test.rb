@@ -11,7 +11,7 @@ SKILLS_DIR = ".agents/skills"
 CLAUDE_DIR = ".claude/skills"
 SETTINGS_JSON = ".claude/settings.json"
 COMMITTED = "committed in .agents/skills/"
-TABLE_ROWS = 6
+TABLE_ROWS = 7
 
 Row = Struct.new(:skill, :when, :install)
 
@@ -144,6 +144,11 @@ class ConventionsDocsTest < Minitest::Test
     assert rule.include?("which page was checked"), "rule 59 lacks the PR rule"
   end
 
+  def test_elixir_reads_docs_md_first_when_a_change_ships_docs
+    assert read(ELIXIR, "SKILL.md").match?(/^\| change what the app does or how it is wired \| `docs\.md`/),
+      "Read first has no row sending a change of behaviour or wiring to docs.md"
+  end
+
   def test_elixir_docs_md_opens_on_the_contract
     assert opening_line(ELIXIR).include?(CONTRACT), "docs.md's opening line lacks #{CONTRACT}"
   end
@@ -173,9 +178,14 @@ class ConventionsDocsTest < Minitest::Test
 
   def test_flutter_docs_md_maps_each_crossing_to_its_edge
     rows = mapping_rows(FLUTTER)
-    ["`route: <AppRoutes.x>`", "`cubit: <Cubit>`", "`GraphQL: <operations>`", "`stateDiagram-v2`"].each do |cell|
+    ["`route: <AppRoutes.x>`", "`cubit: <Cubit>`", "`GraphQL: <operations>`"].each do |cell|
       assert rows.include?(cell), "docs.md's mapping table lacks #{cell}"
     end
+  end
+
+  def test_flutter_docs_md_draws_cubit_states_as_a_state_diagram
+    assert mapping_rows(FLUTTER).match?(/^\| a Cubit's states \| a `stateDiagram-v2`/),
+      "docs.md does not map a Cubit's states to a stateDiagram-v2"
   end
 
   def test_flutter_docs_md_names_the_context_folder
