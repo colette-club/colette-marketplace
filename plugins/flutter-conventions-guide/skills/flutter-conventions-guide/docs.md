@@ -8,13 +8,28 @@ A page takes its shape from `engineering-review:docs-pages`; this file maps the 
 |---|---|---|
 | the path from a screen through its Cubit and repo to the API | How it works' `sequenceDiagram` | — |
 | the screen flow: routes, sheets, pops | a `flowchart` under How it works | `route: <AppRoutes.x>`, when it opens another feature's screen |
-| a Cubit's states | a `stateDiagram-v2` under Data, one state per `loadingId` value (`""` included) and per toast, each named as the code names it | — |
+| a Cubit's states | a `stateDiagram-v2` under Data, one state per `loadingId` value (`""` included) and per toast, each labelled with the value the code sets | — |
 | a GraphQL repo operation (#16) | an Entry points line and an Interactions row | `GraphQL: <operations>`, one edge per feature to the API, its operations comma-separated |
 | a Cubit read from another feature through `MainCubit` (#1) | an Interactions row | `cubit: <Cubit>` |
 | a typed error the Cubit handles (#7) | an Errors row | — |
 | a route (`AppRoutes` value, #67) | an Entry points line, with its screen's path | — |
 
-Data holds the Cubit's states: the data model is the API's schema (#91), documented with the API.
+Data holds the Cubit's states: the data model is the API's schema (#91), documented with the API. A state's label is the value the code sets, so the diagram reads without a caption:
+
+```mermaid
+stateDiagram-v2
+  state "loadingId empty" as idle
+  state "loadingId pagination" as pagination
+  state "loadingId post" as posting
+  state "showToast, ToastType.threadPosted" as posted
+  [*] --> idle
+  idle --> pagination: loadMoreThreads
+  pagination --> idle: page appended, or failed
+  idle --> posting: postThread
+  posting --> posted: posted
+  posting --> idle: failed
+  posted --> idle: updateShowToast(false)
+```
 
 An edge's label names how it crosses: `route:` opens another feature's screen, `cubit:` reads another feature's Cubit state, `GraphQL:` calls the API.
 
