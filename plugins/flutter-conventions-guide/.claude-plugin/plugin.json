@@ -1,7 +1,7 @@
 {
   "name": "flutter-conventions-guide",
-  "version": "0.4.0",
-  "description": "Team Flutter/Dart conventions: English-only codebase, three-tier cubit architecture, immutable state, error pipeline, repos & GraphQL, models & enums, screens & widgets, localization, testing, DI.",
+  "version": "0.5.0",
+  "description": "Team Flutter/Dart conventions: English-only codebase, three-tier cubit architecture, immutable state, error pipeline, repos & GraphQL, models & enums, screens & widgets, localization, testing, DI, per-PR feature docs.",
   "author": {
     "name": "Colette Club",
     "url": "https://github.com/colette-club"

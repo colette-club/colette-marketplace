@@ -22,7 +22,8 @@ Or commit it to a repo's `.claude/settings.json` so the whole team gets it autom
   dependency audits and CI with a baseline that only shrinks.
 - **flutter-conventions-guide** — team Flutter/Dart conventions (English-only
   codebase, three-tier cubit architecture, immutable state, error pipeline, repos &
-  GraphQL, models & enums, screens & widgets, localization, testing, DI).
+  GraphQL, models & enums, screens & widgets, localization, testing, DI, per-PR
+  feature docs).
 
 `cadre`, `engineering-review` and `security-audit` moved to their own marketplace, [cadreapp/cadre_marketplace](https://github.com/cadreapp/cadre_marketplace). `cadre` replaces the former `colette` plugin: `cadre:brainstorming` brainstorms a feature and `cadre:writing-plans` plans it.
 

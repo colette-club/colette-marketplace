@@ -129,6 +129,7 @@ class ConventionsDocsTest < Minitest::Test
   include AgentSkills
 
   ELIXIR = "plugins/elixir-phoenix-conventions/skills/elixir-phoenix-conventions"
+  FLUTTER = "plugins/flutter-conventions-guide/skills/flutter-conventions-guide"
   CONTRACT = "`engineering-review:docs-pages`"
   POINTER = "load #{CONTRACT} before writing or editing a page or the map"
 
@@ -154,4 +155,31 @@ class ConventionsDocsTest < Minitest::Test
     end
   end
 
+  def test_flutter_rule_93_loads_the_contract_and_keeps_the_pr_rule
+    rule = read(FLUTTER, "SKILL.md")[/^93\. .*$/]
+    refute_nil rule, "flutter-conventions-guide has no rule 93"
+    assert rule.include?(POINTER), "rule 93 lacks: #{POINTER}"
+    assert rule.include?("which page was checked"), "rule 93 lacks the PR rule"
+  end
+
+  def test_flutter_reads_docs_md_first_when_a_change_ships_docs
+    assert read(FLUTTER, "SKILL.md").match?(/^\| change what the app does or how it is wired \| `docs\.md`/),
+      "Read first has no row sending a change of behaviour or wiring to docs.md"
+  end
+
+  def test_flutter_docs_md_opens_on_the_contract
+    assert opening_line(FLUTTER).include?(CONTRACT), "docs.md's opening line lacks #{CONTRACT}"
+  end
+
+  def test_flutter_docs_md_maps_each_crossing_to_its_edge
+    rows = mapping_rows(FLUTTER)
+    ["`route: <AppRoutes.x>`", "`cubit: <Cubit>`", "`GraphQL: <operations>`", "`stateDiagram-v2`"].each do |cell|
+      assert rows.include?(cell), "docs.md's mapping table lacks #{cell}"
+    end
+  end
+
+  def test_flutter_docs_md_names_the_context_folder
+    assert read(FLUTTER, "docs.md").include?("`<context>` is the feature's folder under `lib/presentation/screens/`"),
+      "docs.md does not say which folder names a page's context"
+  end
 end
