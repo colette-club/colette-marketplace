@@ -1,6 +1,6 @@
 ---
 name: flutter-conventions-guide
-description: Team conventions for our Flutter apps. Use when writing or editing any `.dart` or `.arb` file.
+description: Team conventions for our Flutter apps. Use when writing or editing any `.dart` or `.arb` file, or a `docs/` page a change ships with.
 file_patterns:
   - "**/*.dart"
   - "**/*.arb"
@@ -12,24 +12,26 @@ Code that breaks these rules still compiles and passes `flutter analyze`, so onl
 
 - `<app>` stands for the app's package name, the `name` in `pubspec.yaml`.
 - Rules are cited by number (`#30`), and the numbers are stable.
-- Broken most often, so check them first: #1, #5, #6, #9, #10, #19, #30, #42, #47, #51.
+- Broken most often, so check them first: #1, #5, #6, #9, #10, #19, #30, #42, #47, #51, #93.
 - The cubits form three tiers: a **core cubit** takes repos directly, **`MainCubit`** holds every repo and every core cubit, and a **screen cubit** takes `MainCubit` only (#1, #88).
 
 ## Read first, when it applies
 
-Both files sit next to this one.
+Each file sits next to this one.
 
 | Before you | Read |
 |---|---|
 | create a cubit and its state, a repo, a model or enum, a screen, a spinner, a route, ARB keys, a cubit test or a provider | the matching section of `reference.md`: one template per layer |
 | add, change or remove an app guide, or the UI a guide points at | `guides.md` |
+| change what the app does or how it is wired | `docs.md`: the diagram and map edge each Flutter piece gets |
 
 ## Before you say done
 
 1. Every piece of code you touched is re-read, and what the edit made pointless is deleted (#90).
 2. Every character of the diff is English (Rule 0).
 3. After an ARB edit, `flutter gen-l10n` has run and its generated files are in the change (#75).
-4. `flutter analyze`, the formatter (160-character width) and `flutter test` pass on a run started after your last edit.
+4. `docs/` describes the app after the change, or the PR description names the page you checked (#93).
+5. `flutter analyze`, the formatter (160-character width) and `flutter test` pass on a run started after your last edit.
 
 ## Rule 0 — everything is in English
 
@@ -159,6 +161,7 @@ Code you touch that is in another language is renamed and its comments rewritten
 
 ### J. Change hygiene
 90. **After editing, above all after removing logic, re-read the code you touched and, in the same change, delete whatever the edit made pointless.** A wrapper widget that now only returns its child is inlined at its lone call site and removed. An unreachable branch, an unused private method, a state field nobody reads any more (with its `copyWith` and `props` entries, #3), an orphaned ARB key (from BOTH files, with its en `@`metadata, #75) and a dead import are deleted. `flutter analyze` flags only the unused import and private method; the rest is found by reading. Comments and doc comments stay useful and current: drop any that no longer matches the code, and keep none that says what the code *used to be* or *used to do*, since that history is in git.
+93. **Every PR ships its documentation**, describing the app *after* the change: the map `docs/README.md` and one page per feature, `docs/<context>/<feature>.md`; load `engineering-review:docs-pages` before writing or editing a page or the map. A change to behaviour or wiring (a screen, a route, a Cubit, a GraphQL operation) updates its page(s) and the map in the same PR. A change that alters nothing documented (formatting, a version bump) says in the PR description which page was checked and why it needed no change. No `docs/` diff and no such statement is an incomplete PR, exactly like a missing test. `docs.md` gives the diagram and map edge each Flutter piece gets.
 
 ### K. Application boundaries
 91. **The app knows everything inside its own boundary and nothing outside it.** It owns its screens, cubits, state and navigation; its knowledge of everything else stops at the published contract, the GraphQL schema.

@@ -10,15 +10,15 @@
       "name": "elixir-phoenix-conventions",
       "source": "./plugins/elixir-phoenix-conventions",
       "description": "Team Elixir/Phoenix conventions and guardrails: English-only codebase, context/Service layering, Ecto/Query, idiomatic control flow, GraphQL, events & workers, testing, per-PR feature docs, and the elixir-guardrails skill that installs mix precommit, Credo check packs, Dialyzer, Boundary, Sobelow, audits and CI.",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "author": { "name": "Colette Club" },
       "keywords": ["elixir", "phoenix", "ecto", "graphql", "conventions", "best-practices", "guardrails", "credo"]
     },
     {
       "name": "flutter-conventions-guide",
       "source": "./plugins/flutter-conventions-guide",
-      "description": "Team Flutter/Dart conventions: English-only codebase, three-tier cubit architecture, immutable state, error pipeline, repos & GraphQL, models & enums, screens & widgets, localization, testing, DI.",
-      "version": "0.4.0",
+      "description": "Team Flutter/Dart conventions: English-only codebase, three-tier cubit architecture, immutable state, error pipeline, repos & GraphQL, models & enums, screens & widgets, localization, testing, DI, per-PR feature docs.",
+      "version": "0.5.0",
       "author": { "name": "Colette Club" },
       "keywords": ["flutter", "dart", "bloc", "cubit", "graphql", "conventions", "best-practices"]
     }

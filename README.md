@@ -17,14 +17,15 @@ Or commit it to a repo's `.claude/settings.json` so the whole team gets it autom
 
 - **elixir-phoenix-conventions** — team Elixir/Phoenix conventions (English-only
   codebase, context/Service layering, Ecto/Query, idiomatic control flow, GraphQL,
-  events & workers, testing, guardrails) and `elixir-guardrails`, which audits an app
+  events & workers, testing, guardrails, per-PR feature docs) and `elixir-guardrails`, which audits an app
   and installs `mix precommit`, Credo check packs, Dialyzer, Boundary, Sobelow,
   dependency audits and CI with a baseline that only shrinks.
 - **flutter-conventions-guide** — team Flutter/Dart conventions (English-only
   codebase, three-tier cubit architecture, immutable state, error pipeline, repos &
-  GraphQL, models & enums, screens & widgets, localization, testing, DI).
+  GraphQL, models & enums, screens & widgets, localization, testing, DI, per-PR
+  feature docs).
 
-`cadre`, `engineering-review` and `security-audit` moved to their own marketplace, [cadreapp/cadre_marketplace](https://github.com/cadreapp/cadre_marketplace). `cadre` replaces the former `colette` plugin: `cadre:brainstorming` brainstorms a feature and `cadre:writing-plans` plans it.
+`cadre`, `engineering-review` and `security-audit` moved to their own marketplace, [cadreapp/cadre_marketplace](https://github.com/cadreapp/cadre_marketplace). `cadre` replaces the former `colette` plugin: `cadre:brainstorming` brainstorms a feature and `cadre:writing-plans` plans it. Both conventions plugins shape their docs pages with `engineering-review:docs-pages`, so install `engineering-review@cadre` beside them.
 
 ## Add a new plugin
 
