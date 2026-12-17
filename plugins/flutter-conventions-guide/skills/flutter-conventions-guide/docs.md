@@ -8,7 +8,7 @@ A page takes its shape from `engineering-review:docs-pages`; this file maps the 
 |---|---|---|
 | the path from a screen through its Cubit and repo to the API | How it works' `sequenceDiagram` | — |
 | the screen flow: routes, sheets, pops | a `flowchart` under How it works | `route: <AppRoutes.x>`, when it opens another feature's screen |
-| a Cubit's states: `loadingId` values, toasts, loaded data | a `stateDiagram-v2` under Data | — |
+| a Cubit's states | a `stateDiagram-v2` under Data, one state per `loadingId` value (`""` included) and per toast, each named as the code names it | — |
 | a GraphQL repo operation (#16) | an Entry points line and an Interactions row | `GraphQL: <operations>`, one edge per feature to the API, its operations comma-separated |
 | a Cubit read from another feature through `MainCubit` (#1) | an Interactions row | `cubit: <Cubit>` |
 | a typed error the Cubit handles (#7) | an Errors row | — |
