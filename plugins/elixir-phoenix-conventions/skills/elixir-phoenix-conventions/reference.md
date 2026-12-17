@@ -7,7 +7,7 @@ The same feature continues in the files next to this one:
 - `graphql.md`: its resolver, mutation type and GraphQL test.
 - `testing.md`: its context and event-handler tests.
 - `concurrency.md`: the Service it becomes when a second write is added, and that Service's test.
-- `docs.md`: its documentation page and its place on the system map.
+- `docs.md`: its place on the system map.
 
 ## Schema (`lib/my_app/accounts/referral.ex`)
 

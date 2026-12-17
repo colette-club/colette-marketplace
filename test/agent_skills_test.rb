@@ -1,7 +1,8 @@
 # The repo's committed skills live in `.agents/skills/`, each linked from
 # `.claude/skills/` so Claude Code finds it, and AGENTS.md's Skills table
 # names them with the plugin skills the work needs, whose plugins
-# `.claude/settings.json` enables, each with its marketplace.
+# `.claude/settings.json` enables, each with its marketplace. Both conventions
+# skills point their docs rule to `engineering-review:docs-pages`.
 require "json"
 require "minitest/autorun"
 
@@ -122,4 +123,35 @@ class ClaudeMdTest < Minitest::Test
   def test_imports_agents_md
     assert_match(/^@AGENTS\.md$/, read("CLAUDE.md"))
   end
+end
+
+class ConventionsDocsTest < Minitest::Test
+  include AgentSkills
+
+  ELIXIR = "plugins/elixir-phoenix-conventions/skills/elixir-phoenix-conventions"
+  CONTRACT = "`engineering-review:docs-pages`"
+  POINTER = "load #{CONTRACT} before writing or editing a page or the map"
+
+  def mapping_rows(folder) = read(folder, "docs.md").lines.grep(/^\|/).join
+
+  def opening_line(folder) = read(folder, "docs.md").lines.find { !_1.strip.empty? && !_1.start_with?("#") }.to_s
+
+  def test_elixir_rule_59_loads_the_contract_and_keeps_the_pr_rule
+    rule = read(ELIXIR, "SKILL.md")[/^59\. .*$/]
+    refute_nil rule, "elixir-phoenix-conventions has no rule 59"
+    assert rule.include?(POINTER), "rule 59 lacks: #{POINTER}"
+    assert rule.include?("which page was checked"), "rule 59 lacks the PR rule"
+  end
+
+  def test_elixir_docs_md_opens_on_the_contract
+    assert opening_line(ELIXIR).include?(CONTRACT), "docs.md's opening line lacks #{CONTRACT}"
+  end
+
+  def test_elixir_docs_md_maps_each_crossing_to_its_edge
+    rows = mapping_rows(ELIXIR)
+    ["`event: <Event>`", "`Service: <Service> <what it does>`", "`behaviour: <Behaviour>`"].each do |cell|
+      assert rows.include?(cell), "docs.md's mapping table lacks #{cell}"
+    end
+  end
+
 end

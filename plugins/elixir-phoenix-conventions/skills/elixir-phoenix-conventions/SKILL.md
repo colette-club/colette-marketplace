@@ -21,7 +21,7 @@ Each file sits next to this one and holds the detail and worked code for one kin
 | write or change a test | `testing.md` |
 | write an operation with more than one write, a write whose value was read earlier, a lock, a transaction or a Service | `concurrency.md` |
 | write a resolver, a mutation, a GraphQL type or a GraphQL test | `graphql.md` |
-| change what the app does or how it is wired | `docs.md`: the page and the map the change ships with |
+| change what the app does or how it is wired | `docs.md`: the diagram and map edge each Elixir piece gets |
 
 ## Before you say done
 
@@ -155,7 +155,7 @@ Detail, worked tests and the reasons: `testing.md`.
     ```
 
 ### K. Documentation
-59. **Every PR ships its documentation**, describing the app *after* the change. `docs/README.md` is the system map: every feature, and every edge between features. `docs/<context>/<feature>.md` is one living page per feature, with mermaid diagrams. A change to behaviour or wiring updates the page(s), and the map when an edge appeared or disappeared, in the same PR. A change that alters nothing documented (formatting, a version bump) says in the PR description which page was checked and why it needed no change. No `docs/` diff and no such statement is an incomplete PR, exactly like a missing test. `docs.md` has the page skeleton, the writing rules and a worked page.
+59. **Every PR ships its documentation**, describing the app *after* the change: the map `docs/README.md` and one page per feature, `docs/<context>/<feature>.md`; load `engineering-review:docs-pages` before writing or editing a page or the map. A change to behaviour or wiring updates its page(s) and the map in the same PR. A change that alters nothing documented (formatting, a version bump) says in the PR description which page was checked and why it needed no change. No `docs/` diff and no such statement is an incomplete PR, exactly like a missing test. `docs.md` gives the diagram and map edge each Elixir piece gets.
 
 ### L. Guardrails
 
